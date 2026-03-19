@@ -1,0 +1,18 @@
+services:
+  sm-loki:
+    image: grafana/loki:3.5.0
+    container_name: sm-loki
+    restart: always
+    ports:
+      - 3100:3100
+    command: -config-file=/etc/loki/local-config.yml
+    volumes:
+      - ./configurations/configs.yml:/etc/loki/local-config.yml
+      - ./sm-loki-data/loki:/loki
+    networks:
+      - imc-network
+
+networks:
+  imc-network:
+    name: imc-network
+    external: true

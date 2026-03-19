@@ -1,0 +1,25 @@
+services:
+  sm-loki:
+    image: nginx:1.29.0-alpine
+    container_name: landingpage
+    restart: always
+    ports:
+      - 3180:80
+    networks:
+      - imc-network
+    logging:
+      driver: "loki"
+      options: 
+          loki-external-labels": "env=pic,application=landingpage"
+          loki-url": "https://localhost:3001/loki/api/v1/push"
+          loki-batch-size": 400
+          loki-retries": 2
+          loki-max-backoff": "800s"
+          loki-timeout: "1s"
+          keep-file: "true"
+          mode: "non-blocking"
+      
+networks:
+  imc-network:
+    name: imc-network
+    external: true

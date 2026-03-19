@@ -1,0 +1,24 @@
+services:
+  sm-loki:
+    image: grafana/alloy:v1.6.1
+    container_name: prom/prometheus:v3.5.0
+    restart: always
+    ports:
+      - 9090:9090
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsb.path=/prometheus
+      - --web.enable-lifecycle
+      - --web.console.libraries=/usr/share/prometheus/console_librairies
+      - --web.console.templates=/usr/share/prometheus/consoles
+    volumes:
+      - ./configurations:/etc/prometheus
+      - ./data:/prometheus
+
+    networks:
+      - imc-network
+
+networks:
+  imc-network:
+    name: imc-network
+    external: true

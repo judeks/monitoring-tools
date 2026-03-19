@@ -1,0 +1,22 @@
+services:
+  sm-otel:
+    image: otel/opentelemetry-collector:0.130.0
+    container_name: sm-otel
+    restart: always
+    ports:
+      - 4317:4317
+      - 4318:4318
+      - 8888:8889
+      - 8888:8888
+      
+    command: 
+      - --config-file=/etc/opentelemetry-collector-config.yml
+    volumes:
+      - ./configurations/otel-configs.yml:/etc/opentelemetry-collector-config.yml
+    networks:
+      - imc-network
+
+networks:
+  imc-network:
+    name: imc-network
+    external: true

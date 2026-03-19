@@ -1,0 +1,16 @@
+services:
+  sm-grafana:
+    image: grafana/grafana:12.0.0
+    container_name: sm-grafana
+    restart: always
+    ports:
+      - 3000:3000
+    networks:
+      - imc-network
+    volumes: 
+      - ./sm-grafana-data:/var/lib/grafana
+
+networks:
+  imc-network:
+    name: imc-network
+    external: true

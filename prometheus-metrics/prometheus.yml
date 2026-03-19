@@ -1,0 +1,6 @@
+global:
+  scrape_interval: "5s"
+  scrape_timeout: "5s"
+
+scrape_config_files:
+  - ./files/prometheus.yml
